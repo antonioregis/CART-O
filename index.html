@@ -52,9 +52,9 @@
     .tree-scene {
       position: relative;
       width: 100%;
-      max-width: 440px;
-      height: 540px;
-      margin: 10px auto 34px;
+      max-width: 500px;
+      height: 620px;
+      margin: 10px auto 30px;
       z-index: 2;
     }
     .tree-svg {
@@ -75,9 +75,9 @@
 
     .polaroid {
       position: absolute;
-      width: 108px;
+      width: 88px;
       background: #fffdf7;
-      padding: 6px 6px 10px;
+      padding: 5px 5px 8px;
       border-radius: 3px;
       box-shadow: 0 10px 22px rgba(0,0,0,0.55);
       cursor: pointer;
@@ -88,32 +88,32 @@
     .polaroid::before {
       content: "";
       position: absolute;
-      top: -12px;
+      top: -10px;
       left: 50%;
       transform: translateX(-50%);
       width: 2px;
-      height: 14px;
+      height: 12px;
       background: #d4af37;
     }
     .polaroid::after {
       content: "";
       position: absolute;
-      top: -16px;
+      top: -14px;
       left: 50%;
       transform: translateX(-50%);
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #f6d57a;
       box-shadow: 0 0 8px #f6d57a;
     }
     .polaroid:hover {
-      transform: scale(1.12) rotate(0deg) !important;
+      transform: scale(1.18) rotate(0deg) !important;
       z-index: 20;
     }
     .polaroid img {
       width: 100%;
-      height: 92px;
+      height: 76px;
       object-fit: cover;
       border-radius: 2px;
       background: #e5e7eb;
@@ -121,19 +121,19 @@
     }
     .polaroid span {
       display: block;
-      margin-top: 5px;
+      margin-top: 4px;
       font-family: 'Caveat', cursive;
-      font-size: 0.95rem;
-      line-height: 1.1;
+      font-size: 0.85rem;
+      line-height: 1.05;
       color: #2c2c2c;
       font-weight: 700;
     }
 
-    .p1 { top: 88px;  left: 50%; transform: translateX(-50%) rotate(-3deg); }
-    .p2 { top: 208px; left: 10%; transform: rotate(-6deg); }
-    .p3 { top: 215px; right: 10%; transform: rotate(6deg); }
-    .p4 { top: 342px; left: 5%; transform: rotate(4deg); }
-    .p5 { top: 346px; right: 5%; transform: rotate(-5deg); width: 120px; }
+    .p1 { top: 128px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+    .p2 { top: 258px; left: 22%; transform: rotate(-6deg); }
+    .p3 { top: 262px; right: 22%; transform: rotate(6deg); }
+    .p4 { top: 398px; left: 12%; transform: rotate(4deg); }
+    .p5 { top: 400px; right: 12%; transform: rotate(-5deg); width: 104px; }
 
     .actions {
       display: flex;
