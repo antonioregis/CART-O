@@ -1,832 +1,436 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nossas Memórias de Natal</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Natal, Meu Amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #183a2c 0%, #0b1c15 55%, #050d0a 100%);
+      color: #fdf6e3;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 60px;
+      position: relative;
+    }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
 
-    <!-- Google Fonts: Tipografia Elegante (Great Vibes, Playfair Display, Poppins) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    header {
+      text-align: center;
+      z-index: 2;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #f6d57a;
+      text-shadow: 0 0 20px rgba(246, 213, 122, 0.35);
+    }
+    header p {
+      font-size: 0.95rem;
+      color: #dce7e1;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
 
-    <!-- Ícones FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    .tree-scene {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 540px;
+      margin: 10px auto 34px;
+      z-index: 2;
+    }
+    .tree-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6));
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        script: ['"Great Vibes"', 'cursive'],
-                        serif: ['"Playfair Display"', 'serif'],
-                        sans: ['"Poppins"', 'sans-serif'],
-                    },
-                    colors: {
-                        christmas: {
-                            gold: '#f5d061',
-                            goldDark: '#c9a032',
-                            pine: '#0f2e24',
-                            pineLight: '#1b4d3e',
-                            red: '#8b1e24',
-                            night: '#060c18',
-                            cream: '#fdfaf3'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    .light-bulb {
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+    .light-bulb:nth-child(even) { animation-delay: 0.6s; }
+    .light-bulb:nth-child(3n) { animation-delay: 1.2s; }
+    @keyframes twinkle {
+      from { opacity: 0.45; }
+      to { opacity: 1; filter: drop-shadow(0 0 6px #fff); }
+    }
 
-    <style>
-        /* Fundo Noturno Acolhedor (Azul-escuro / Verde-pinheiro com gradiente suave) */
-        body {
-            background: radial-gradient(circle at 50% 18%, #12332a 0%, #091824 50%, #040812 100%);
-            color: #f8fafc;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
+    .polaroid {
+      position: absolute;
+      width: 108px;
+      background: #fffdf7;
+      padding: 6px 6px 10px;
+      border-radius: 3px;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.55);
+      cursor: pointer;
+      transition: transform 0.25s ease, z-index 0.2s;
+      z-index: 5;
+      text-align: center;
+    }
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 14px;
+      background: #d4af37;
+    }
+    .polaroid::after {
+      content: "";
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f6d57a;
+      box-shadow: 0 0 8px #f6d57a;
+    }
+    .polaroid:hover {
+      transform: scale(1.12) rotate(0deg) !important;
+      z-index: 20;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 2px;
+      background: #e5e7eb;
+      display: block;
+    }
+    .polaroid span {
+      display: block;
+      margin-top: 5px;
+      font-family: 'Caveat', cursive;
+      font-size: 0.95rem;
+      line-height: 1.1;
+      color: #2c2c2c;
+      font-weight: 700;
+    }
 
-        /* Estrelas sutis no fundo */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image:
-                radial-gradient(1.5px 1.5px at 15% 12%, rgba(255,255,255,0.65), transparent),
-                radial-gradient(1px 1px at 32% 28%, rgba(245,208,97,0.75), transparent),
-                radial-gradient(2px 2px at 78% 15%, rgba(255,255,255,0.55), transparent),
-                radial-gradient(1.5px 1.5px at 88% 35%, rgba(245,208,97,0.65), transparent),
-                radial-gradient(1px 1px at 10% 55%, rgba(255,255,255,0.45), transparent),
-                radial-gradient(1.5px 1.5px at 92% 68%, rgba(255,255,255,0.55), transparent),
-                radial-gradient(1.5px 1.5px at 48% 8%, rgba(255,255,255,0.5), transparent);
-            pointer-events: none;
-            z-index: 0;
-        }
+    .p1 { top: 88px;  left: 50%; transform: translateX(-50%) rotate(-3deg); }
+    .p2 { top: 208px; left: 10%; transform: rotate(-6deg); }
+    .p3 { top: 215px; right: 10%; transform: rotate(6deg); }
+    .p4 { top: 342px; left: 5%; transform: rotate(4deg); }
+    .p5 { top: 346px; right: 5%; transform: rotate(-5deg); width: 120px; }
 
-        /* Canvas de Neve e Confetes */
-        #snow-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      z-index: 3;
+      margin-top: 6px;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-letter {
+      background: linear-gradient(135deg, #c0392b, #8e1c14);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(192, 57, 43, 0.45);
+    }
+    .btn-voucher {
+      background: linear-gradient(135deg, #f6d57a, #c9972c);
+      color: #1c1506;
+      box-shadow: 0 8px 22px rgba(246, 213, 122, 0.35);
+    }
 
-        #confetti-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 65;
-        }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
 
-        /* Animação Estrela do Topo */
-        @keyframes starPulse {
-            0%, 100% {
-                filter: drop-shadow(0 0 12px rgba(245, 208, 97, 0.85)) drop-shadow(0 0 24px rgba(245, 208, 97, 0.5));
-                transform: scale(1);
-            }
-            50% {
-                filter: drop-shadow(0 0 24px rgba(255, 232, 138, 1)) drop-shadow(0 0 42px rgba(245, 208, 97, 0.85));
-                transform: scale(1.07);
-            }
-        }
-        .tree-star {
-            transform-origin: 200px 55px;
-            animation: starPulse 3s ease-in-out infinite;
-        }
+    .modal-card {
+      position: relative;
+      background: #fffaf0;
+      color: #2b2118;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 32px 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      text-align: center;
+      animation: popIn 0.3s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #6b5b4b;
+    }
 
-        /* Animação das Luzinhas (Pisca-Pisca) */
-        @keyframes twinkle1 {
-            0%, 100% { opacity: 0.3; filter: drop-shadow(0 0 2px #f5d061); }
-            50% { opacity: 1; filter: drop-shadow(0 0 10px #ffe88a); }
-        }
-        @keyframes twinkle2 {
-            0%, 100% { opacity: 1; filter: drop-shadow(0 0 10px #f5d061); }
-            50% { opacity: 0.25; filter: drop-shadow(0 0 2px #c9a032); }
-        }
-        .light-a { animation: twinkle1 2.2s infinite ease-in-out; }
-        .light-b { animation: twinkle2 2.8s infinite ease-in-out; }
-        .light-c { animation: twinkle1 3.4s infinite ease-in-out 0.6s; }
+    .letter-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      line-height: 1.7;
+      margin-top: 14px;
+      color: #3a2a1d;
+    }
+    .letter-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: #a11d1d;
+    }
 
-        /* Enfeites Fotográficos em formato de Polaroid penduradas na Árvore */
-        .polaroid-ornament {
-            position: absolute;
-            width: 58px;
-            background: #fdfbf7;
-            padding: 4px 4px 12px 4px;
-            border-radius: 2px;
-            transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
-            cursor: pointer;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 10px rgba(245, 208, 97, 0.28);
-            z-index: 15;
-            border: 1px solid rgba(245, 208, 97, 0.4);
-        }
-        @media (min-width: 640px) {
-            .polaroid-ornament {
-                width: 74px;
-                padding: 5px 5px 16px 5px;
-            }
-        }
+    .photo-modal-card {
+      background: #fffdf7;
+      padding: 12px 12px 20px;
+      max-width: 400px;
+    }
+    .photo-modal-card img {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .photo-modal-card p {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      color: #2c2c2c;
+      margin-top: 10px;
+      font-weight: 700;
+    }
 
-        /* Cordão Dourado pendurando cada Polaroid */
-        .polaroid-ornament::before {
-            content: '';
-            position: absolute;
-            top: -18px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 1.5px;
-            height: 18px;
-            background: linear-gradient(to bottom, rgba(245, 208, 97, 0.25), #f5d061);
-            z-index: -1;
-        }
-        .polaroid-ornament::after {
-            content: '';
-            position: absolute;
-            top: -4px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #f5d061;
-            box-shadow: 0 0 6px rgba(245, 208, 97, 0.95);
-        }
-
-        .polaroid-ornament img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            display: block;
-            border-radius: 1px;
-            background-color: #1e293b;
-        }
-
-        .polaroid-ornament:hover {
-            transform: translate(-50%, -50%) scale(1.22) rotate(0deg);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 22px rgba(255, 232, 138, 0.9);
-            z-index: 30;
-        }
-
-        /* Envelope Lacrado */
-        .envelope-wrapper {
-            perspective: 1000px;
-        }
-        .envelope-flap {
-            transform-origin: top;
-            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .envelope-open .envelope-flap {
-            transform: rotateX(180deg);
-            z-index: 0;
-        }
-
-        /* Papel da Carta */
-        .letter-paper {
-            background-color: #fdfaf3;
-            background-image: radial-gradient(#e5dcc5 1px, transparent 1px);
-            background-size: 20px 20px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.65), inset 0 0 40px rgba(201, 160, 50, 0.14);
-        }
-
-        /* Brilho sutil do Cupom Vale-Jantar */
-        @keyframes goldShimmer {
-            0% { background-position: -200% center; }
-            100% { background-position: 200% center; }
-        }
-        .voucher-btn-shimmer {
-            background: linear-gradient(120deg, #b88a1e 0%, #f5d061 25%, #fff3b0 50%, #f5d061 75%, #b88a1e 100%);
-            background-size: 200% auto;
-            animation: goldShimmer 4.5s linear infinite;
-        }
-
-        /* Scrollbar personalizada */
-        .custom-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scroll::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-        }
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: rgba(245, 208, 97, 0.45);
-            border-radius: 10px;
-        }
-    </style>
+    .voucher-box {
+      border: 2px dashed #c9972c;
+      border-radius: 12px;
+      padding: 22px 16px;
+      background: linear-gradient(180deg, #fffdf5, #faefd4);
+    }
+    .voucher-box h2 {
+      font-family: 'Playfair Display', serif;
+      color: #8e1c14;
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+    .voucher-box p {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: #4a3a22;
+      margin-bottom: 16px;
+    }
+    #voucherStatus {
+      margin-top: 14px;
+      font-weight: 600;
+      color: #185c37;
+      font-size: 1rem;
+      display: none;
+    }
+    .confetti {
+      position: fixed;
+      top: -20px;
+      font-size: 1.4rem;
+      pointer-events: none;
+      z-index: 200;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
 </head>
-<body class="font-sans antialiased relative selection:bg-amber-300 selection:text-slate-900">
+<body>
+  <canvas id="snowCanvas"></canvas>
 
-    <!-- Canvas de Neve Caindo -->
-    <canvas id="snow-canvas"></canvas>
+  <header>
+    <h1>Feliz Natal, Meu Amor</h1>
+    <p>Toque nas fotos da árvore para relembrar nossos momentos</p>
+  </header>
 
-    <!-- Canvas de Confetes Dourados / Corações (Vale-Jantar) -->
-    <canvas id="confetti-canvas"></canvas>
+  <div class="tree-scene">
+    <svg class="tree-svg" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="200,10 211,38 242,40 218,59 226,89 200,72 174,89 182,59 158,40 189,38" fill="#f6d57a" />
+      <polygon points="200,68 125,185 275,185" fill="#1e5e3f" />
+      <polygon points="200,145 92,310 308,310" fill="#184e34" />
+      <polygon points="200,245 55,445 345,445" fill="#123d28" />
+      <rect x="172" y="445" width="56" height="58" rx="4" fill="#5c3a21" />
+      <circle class="light-bulb" cx="170" cy="155" r="5" fill="#ffd166" />
+      <circle class="light-bulb" cx="230" cy="150" r="5" fill="#ef476f" />
+      <circle class="light-bulb" cx="145" cy="255" r="5.5" fill="#ffd166" />
+      <circle class="light-bulb" cx="200" cy="235" r="5.5" fill="#ffffff" />
+      <circle class="light-bulb" cx="258" cy="260" r="5.5" fill="#ef476f" />
+      <circle class="light-bulb" cx="115" cy="390" r="6" fill="#ffd166" />
+      <circle class="light-bulb" cx="200" cy="370" r="6" fill="#ef476f" />
+      <circle class="light-bulb" cx="285" cy="395" r="6" fill="#ffd166" />
+      <circle class="light-bulb" cx="160" cy="422" r="5.5" fill="#ffffff" />
+      <circle class="light-bulb" cx="242" cy="422" r="5.5" fill="#ffd166" />
+    </svg>
 
-    <!-- Container Principal -->
-    <main class="relative z-10 flex flex-col items-center justify-start min-h-screen px-4 pt-10 sm:pt-12 pb-16 max-w-4xl mx-auto">
-
-        <!-- Cabeçalho -->
-        <header class="text-center mb-3 sm:mb-5">
-            <p class="text-amber-300/90 text-xs sm:text-sm uppercase tracking-[0.28em] font-light mb-2">Feliz Natal</p>
-            <h1 class="font-script text-5xl sm:text-7xl text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-amber-200 to-amber-400 drop-shadow-md py-1">
-                Nossas Memórias de Natal
-            </h1>
-            <p class="text-slate-300/85 text-xs sm:text-sm mt-2 font-light max-w-md mx-auto">
-                Clique nas Polaroids na árvore para rever nossos momentos, abra a carta de Natal e resgate o seu presente especial.
-            </p>
-        </header>
-
-        <!-- Área da Árvore de Natal Interativa -->
-        <div class="relative w-full max-w-[360px] sm:max-w-[440px] aspect-[4/5] mx-auto my-1 select-none">
-
-            <!-- SVG da Árvore Estilizada -->
-            <svg viewBox="0 0 400 500" class="w-full h-full drop-shadow-[0_15px_30px_rgba(0,0,0,0.65)]">
-                <defs>
-                    <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#226652"/>
-                        <stop offset="100%" stop-color="#0d2b22"/>
-                    </linearGradient>
-                    <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#1b5443"/>
-                        <stop offset="100%" stop-color="#091f19"/>
-                    </linearGradient>
-                    <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#2d1b12"/>
-                        <stop offset="50%" stop-color="#4e3021"/>
-                        <stop offset="100%" stop-color="#24150e"/>
-                    </linearGradient>
-                    <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#fff5b8"/>
-                        <stop offset="50%" stop-color="#f5d061"/>
-                        <stop offset="100%" stop-color="#c9a032"/>
-                    </linearGradient>
-                </defs>
-
-                <!-- Sombra no chão -->
-                <ellipse cx="200" cy="468" rx="135" ry="18" fill="rgba(0,0,0,0.45)" />
-
-                <!-- Tronco -->
-                <rect x="178" y="420" width="44" height="48" rx="4" fill="url(#trunkGrad)" />
-
-                <!-- Camadas da Árvore -->
-                <path d="M 55 425 Q 200 400 345 425 Q 260 355 200 265 Q 140 355 55 425 Z" fill="url(#treeGrad2)" />
-                <path d="M 80 350 Q 200 325 320 350 Q 245 280 200 190 Q 155 280 80 350 Z" fill="url(#treeGrad1)" />
-                <path d="M 110 270 Q 200 245 290 270 Q 235 205 200 120 Q 165 205 110 270 Z" fill="url(#treeGrad2)" />
-                <path d="M 140 190 Q 200 170 260 190 Q 225 130 200 65 Q 175 130 140 190 Z" fill="url(#treeGrad1)" />
-
-                <!-- Fios Dourados Decorativos (Guirlandas) -->
-                <path d="M 148 165 Q 200 195 252 165" fill="none" stroke="rgba(245,208,97,0.45)" stroke-width="2" stroke-dasharray="4 3" />
-                <path d="M 118 245 Q 200 285 282 245" fill="none" stroke="rgba(245,208,97,0.45)" stroke-width="2" stroke-dasharray="4 3" />
-                <path d="M 90 325 Q 200 375 310 325" fill="none" stroke="rgba(245,208,97,0.45)" stroke-width="2" stroke-dasharray="4 3" />
-                <path d="M 65 405 Q 200 445 335 405" fill="none" stroke="rgba(245,208,97,0.45)" stroke-width="2" stroke-dasharray="4 3" />
-
-                <!-- Luzes Pisca-Pisca -->
-                <g fill="#ffe88a">
-                    <circle class="light-a" cx="200" cy="115" r="3.5" />
-                    <circle class="light-b" cx="172" cy="148" r="3" />
-                    <circle class="light-c" cx="228" cy="148" r="3" />
-                    <circle class="light-a" cx="155" cy="215" r="3.5" />
-                    <circle class="light-b" cx="200" cy="235" r="4" />
-                    <circle class="light-c" cx="248" cy="212" r="3.5" />
-                    <circle class="light-b" cx="122" cy="295" r="3.5" />
-                    <circle class="light-a" cx="165" cy="318" r="4" />
-                    <circle class="light-c" cx="235" cy="318" r="4" />
-                    <circle class="light-a" cx="280" cy="295" r="3.5" />
-                    <circle class="light-c" cx="95" cy="378" r="4" />
-                    <circle class="light-b" cx="148" cy="405" r="3.5" />
-                    <circle class="light-a" cx="200" cy="395" r="4.5" />
-                    <circle class="light-c" cx="258" cy="405" r="3.5" />
-                    <circle class="light-b" cx="305" cy="378" r="4" />
-                </g>
-
-                <!-- Bolinhas Vermelhas e Douradas -->
-                <circle cx="185" cy="180" r="5" fill="#9b2226" />
-                <circle cx="225" cy="255" r="6" fill="#c9a032" />
-                <circle cx="140" cy="335" r="6" fill="#9b2226" />
-                <circle cx="265" cy="340" r="5" fill="#c9a032" />
-                <circle cx="115" cy="400" r="6" fill="#c9a032" />
-                <circle cx="285" cy="398" r="6" fill="#9b2226" />
-
-                <!-- Estrela Brilhante no Topo -->
-                <g class="tree-star">
-                    <path d="M200 22 L209 45 L234 46 L214 61 L221 84 L200 70 L179 84 L186 61 L166 46 L191 45 Z" fill="url(#starGrad)" />
-                </g>
-            </svg>
-
-            <!-- Container das 5 Polaroids inseridas via JS -->
-            <div id="ornaments-container" class="absolute inset-0"></div>
-        </div>
-
-        <!-- Seção Aos Pés da Árvore: Envelope (Carta) + Presente (Vale-Jantar) -->
-        <section class="mt-4 w-full max-w-2xl flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8">
-
-            <!-- 1. Envelope da Carta de Natal -->
-            <div id="envelope-trigger" class="envelope-wrapper group relative w-72 h-44 cursor-pointer transition-transform duration-300 hover:-translate-y-1.5">
-                <div class="relative w-full h-full bg-gradient-to-br from-[#8b1e24] to-[#5e1216] rounded-xl shadow-[0_15px_35px_rgba(0,0,0,0.65)] border border-amber-300/25 overflow-hidden flex flex-col items-center justify-end pb-5">
-                    <!-- Aba Superior -->
-                    <div class="envelope-flap absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-[#a3262d] to-[#78181d] border-b border-amber-300/20 z-10" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
-
-                    <!-- Selo de Cera Dourado -->
-                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-14 h-14 rounded-full bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 shadow-[0_4px_15px_rgba(0,0,0,0.5)] border-2 border-amber-100/70 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                        <i class="fa-solid fa-envelope-open-text text-[#5e1216] text-xl"></i>
-                    </div>
-
-                    <!-- Texto no Envelope -->
-                    <span class="relative z-10 text-amber-100/95 font-serif italic text-base tracking-wide mt-8 drop-shadow">
-                        Abrir Carta de Natal
-                    </span>
-                </div>
-            </div>
-
-            <!-- 2. Cartão/Cupom Dourado em Destaque: Vale-Jantar -->
-            <button id="voucher-trigger" type="button" class="group relative w-72 h-44 rounded-xl p-[2px] voucher-btn-shimmer shadow-[0_15px_35px_rgba(245,208,97,0.28)] cursor-pointer transition-transform duration-300 hover:-translate-y-1.5">
-                <div class="relative w-full h-full bg-gradient-to-br from-[#132924] via-[#0d1f1d] to-[#081312] rounded-[10px] border border-dashed border-amber-300/75 flex flex-col items-center justify-center px-5 text-center overflow-hidden">
-                    <!-- Detalhe decorativo de cantos -->
-                    <span class="absolute top-2.5 left-2.5 text-amber-300/50 text-xs"><i class="fa-solid fa-star"></i></span>
-                    <span class="absolute top-2.5 right-2.5 text-amber-300/50 text-xs"><i class="fa-solid fa-star"></i></span>
-                    <span class="absolute bottom-2.5 left-2.5 text-amber-300/50 text-xs"><i class="fa-solid fa-star"></i></span>
-                    <span class="absolute bottom-2.5 right-2.5 text-amber-300/50 text-xs"><i class="fa-solid fa-star"></i></span>
-
-                    <!-- Ícone de Presente -->
-                    <div class="w-12 h-12 rounded-full bg-amber-400/15 border border-amber-300/50 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform duration-300">
-                        <i class="fa-solid fa-gift text-amber-300 text-xl"></i>
-                    </div>
-
-                    <span class="text-[10px] uppercase tracking-[0.22em] text-amber-300/90 font-medium mb-1">Presente Especial</span>
-                    <span class="font-serif italic text-lg text-amber-100 leading-tight drop-shadow">
-                        Abrir meu Vale-Jantar
-                    </span>
-                </div>
-            </button>
-
-        </section>
-
-        <!-- Rodapé Discreto -->
-        <footer class="mt-14 text-center text-xs text-slate-400/75 font-light">
-            Feito com todo o meu amor para celebrar o nosso Natal ✨
-        </footer>
-    </main>
-
-    <!-- MODAL POLAROID (Foto Ampliada / Lightbox) -->
-    <div id="polaroid-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div id="polaroid-card" class="relative bg-[#fdfbf7] text-slate-800 p-4 pb-10 sm:p-5 sm:pb-12 rounded-sm shadow-[0_25px_60px_rgba(0,0,0,0.85)] max-w-sm w-full transform transition-all duration-300 scale-95 opacity-0 rotate-[-1.5deg]">
-
-            <!-- Botão Fechar -->
-            <button id="btn-close-polaroid" type="button" class="absolute -top-4 -right-4 w-9 h-9 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 shadow-lg flex items-center justify-center transition-transform hover:scale-110 cursor-pointer" aria-label="Fechar foto">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <!-- Moldura da Foto -->
-            <div class="w-full aspect-square bg-slate-200 overflow-hidden border border-slate-300/60 shadow-inner">
-                <img id="polaroid-img" src="" alt="Lembrança de Natal" class="w-full h-full object-cover">
-            </div>
-
-            <!-- Legenda Estilo Manuscrita -->
-            <p id="polaroid-caption" class="font-script text-3xl text-slate-700 text-center mt-5 leading-snug px-2"></p>
-        </div>
+    <div class="polaroid p1" onclick="openPhoto(this)">
+      <img src="FOTO4.jpg" alt="2022" />
+      <span>2022</span>
     </div>
 
-    <!-- MODAL CARTA DE NATAL -->
-    <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div id="letter-card" class="letter-paper relative text-slate-800 w-full max-w-lg rounded-lg p-7 sm:p-10 border-2 border-amber-300/60 max-h-[88vh] overflow-y-auto custom-scroll transform transition-all duration-500 scale-90 opacity-0">
-
-            <!-- Botão Fechar Carta -->
-            <button id="btn-close-letter" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition-colors cursor-pointer" aria-label="Fechar carta">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <!-- Detalhe Decorativo Superior -->
-            <div class="text-center mb-6">
-                <i class="fa-solid fa-holly-berry text-[#8b1e24] text-2xl mb-1"></i>
-                <div class="w-16 h-[1px] bg-amber-500/50 mx-auto mt-2"></div>
-            </div>
-
-            <!-- Saudação -->
-            <h2 class="font-serif italic text-2xl sm:text-3xl text-[#8b1e24] mb-5">
-                Meu Amor,
-            </h2>
-
-            <!-- Mensagem Exata do Usuário -->
-            <div class="font-serif text-base sm:text-lg text-slate-700 leading-relaxed mb-8">
-                Neste Natal, o presente que eu mais agradeço é ter você. Sou muito feliz por dividimos nossos dias e nossas vidas. Espero que 2027 nos traga lindas conquistas, como nossa casa, e possamos dividir a vida verdadeiramente. Te amo muito!
-            </div>
-
-            <!-- Assinatura -->
-            <div class="text-right mt-6">
-                <p class="font-serif italic text-slate-500 text-sm mb-1">Com todo meu amor,</p>
-                <p class="font-script text-4xl text-[#8b1e24]">
-                    Para sempre nós dois ❤️
-                </p>
-            </div>
-        </div>
+    <div class="polaroid p2" onclick="openPhoto(this)">
+      <img src="FOTO.jpg" alt="2023" />
+      <span>2023</span>
     </div>
 
-    <!-- MODAL VALE-JANTAR ROMÂNTICO -->
-    <div id="voucher-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div id="voucher-card" class="relative w-full max-w-md rounded-2xl p-[3px] bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 shadow-[0_25px_70px_rgba(0,0,0,0.85)] transform transition-all duration-400 scale-90 opacity-0">
-
-            <!-- Interior do Cupom -->
-            <div class="relative bg-gradient-to-b from-[#fdfaf3] to-[#f7efdb] text-slate-800 rounded-[13px] p-6 sm:p-8 border-2 border-dashed border-amber-500/70 text-center">
-
-                <!-- Botão Fechar Voucher -->
-                <button id="btn-close-voucher" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 flex items-center justify-center transition-colors cursor-pointer" aria-label="Fechar Vale-Jantar">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-
-                <!-- Ícone Superior -->
-                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#8b1e24] to-[#5e1216] border-2 border-amber-300 shadow-md flex items-center justify-center">
-                    <i class="fa-solid fa-utensils text-amber-200 text-2xl"></i>
-                </div>
-
-                <p class="text-[11px] uppercase tracking-[0.25em] text-amber-700 font-semibold mb-1">
-                    Presente de Natal Especial
-                </p>
-
-                <!-- Título -->
-                <h2 class="font-serif font-bold text-2xl sm:text-[26px] text-[#8b1e24] tracking-wide mb-2">
-                    VALE-JANTAR ROMÂNTICO
-                </h2>
-
-                <!-- Subtítulo -->
-                <p class="font-serif italic text-base sm:text-lg text-slate-700 mb-4">
-                    Um jantar especial à sua escolha, por minha conta!
-                </p>
-
-                <!-- Linha Divisória -->
-                <div class="flex items-center justify-center gap-3 my-4">
-                    <div class="h-[1px] flex-1 bg-amber-400/60"></div>
-                    <i class="fa-solid fa-heart text-[#8b1e24] text-xs"></i>
-                    <div class="h-[1px] flex-1 bg-amber-400/60"></div>
-                </div>
-
-                <!-- Detalhes -->
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 px-2">
-                    Válido para qualquer dia de 2027 • Com direito a entrada, prato principal, sobremesa e muita conversa boa.
-                </p>
-
-                <!-- Botão Resgatar -->
-                <button id="btn-redeem-voucher" type="button" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#8b1e24] to-[#b0252d] hover:from-[#70161b] hover:to-[#961e25] text-amber-100 font-semibold text-sm sm:text-base tracking-wide shadow-lg transition-all duration-300 hover:scale-[1.02] cursor-pointer flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-gift"></i>
-                    <span>Resgatar Vale-Jantar</span>
-                </button>
-
-                <!-- Mensagem de Confirmação (exibida após clicar) -->
-                <div id="voucher-confirmation" class="hidden mt-5 p-4 rounded-xl bg-emerald-900/10 border border-emerald-700/30 text-emerald-900 font-medium text-sm sm:text-base">
-                    Vale resgatado! Agora é só escolher o dia e o lugar ✨
-                </div>
-            </div>
-        </div>
+    <div class="polaroid p3" onclick="openPhoto(this)">
+      <img src="FOTO3.jpg" alt="2024" />
+      <span>2024</span>
     </div>
 
-    <!-- Script Principal -->
-    <script>
-        /* =========================================================
-           2. AS 5 FOTOS APONTADAS DIRETAMENTE (ORDEM CRONOLÓGICA)
-        ========================================================= */
-        const PHOTOS = [
-            {
-                baseName: "FOTO4",
-                caption: "2022",
-                emoji: "✨",
-                pos: { top: '36%', left: '50%', rot: '-5deg' }
-            },
-            {
-                baseName: "FOTO",
-                caption: "2023",
-                emoji: "🎄",
-                pos: { top: '51%', left: '36%', rot: '7deg' }
-            },
-            {
-                baseName: "FOTO3",
-                caption: "2024",
-                emoji: "❤️",
-                pos: { top: '52%', left: '63%', rot: '-6deg' }
-            },
-            {
-                baseName: "FOTO2",
-                caption: "2025",
-                emoji: "🎓",
-                pos: { top: '69%', left: '35%', rot: '-4deg' }
-            },
-            {
-                baseName: "FOTO1",
-                caption: "Nosso amor em todos os Natais",
-                emoji: "🌅",
-                pos: { top: '70%', left: '64%', rot: '5deg' }
-            }
-        ];
+    <div class="polaroid p4" onclick="openPhoto(this)">
+      <img src="FOTO2.jpg" alt="2025" />
+      <span>2025</span>
+    </div>
 
-        /* Lista de extensões para fallback automático no onerror */
-        const EXTENSIONS = ['.jpg', '.jpeg', '.png', '.JPG', '.JPEG', '.PNG'];
-                emoji: "❤️",
-                pos: { top: '52%', left: '63%', rot: '-6deg' }
-            },
-            {
-                baseName: "FOTO4",
-                caption: "Sob as luzes",
-                emoji: "✨",
-                pos: { top: '69%', left: '35%', rot: '-4deg' }
-            },
-            {
-                baseName: "FOTO",
-                caption: "Noite feliz",
-                emoji: "🎄",
-                pos: { top: '70%', left: '64%', rot: '5deg' }
-            }
-        ];
+    <div class="polaroid p5" onclick="openPhoto(this)">
+      <img src="FOTO1.jpg" alt="Nosso amor em todos os Natais" />
+      <span>Nosso amor em todos os Natais</span>
+    </div>
+  </div>
 
-        /* Lista de extensões para fallback automático no onerror */
-        const EXTENSIONS = ['.jpg', '.jpeg', '.JPG', '.png', '.PNG', '.JPEG'];
+  <div class="actions">
+    <button class="btn btn-letter" onclick="openModal('letterModal')">Abrir Carta de Natal</button>
+    <button class="btn btn-voucher" onclick="openModal('voucherModal')">Abrir meu Vale-Jantar</button>
+  </div>
 
-        function attachSmartFallback(imgEl, baseName, emoji, label) {
-            let attempt = 0;
-            imgEl.src = baseName + EXTENSIONS[0];
-            imgEl.onerror = function() {
-                attempt++;
-                if (attempt < EXTENSIONS.length) {
-                    imgEl.src = baseName + EXTENSIONS[attempt];
-                } else {
-                    imgEl.onerror = null;
-                    imgEl.src = createFestiveFallback(emoji, label);
-                }
-            };
-        }
+  <div id="letterModal" class="modal-overlay" onclick="closeOnOverlay(event, 'letterModal')">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeModal('letterModal')">&times;</button>
+      <div class="letter-title">Para o meu grande amor,</div>
+      <p class="letter-text">
+        Neste Natal, o presente que eu mais agradeço é ter você. Sou muito feliz por dividirmos nossos dias e nossas vidas. Espero que 2027 nos traga lindas conquistas, como nossa casa, e possamos dividir a vida verdadeiramente. Te amo muito!
+      </p>
+    </div>
+  </div>
 
-        /* Renderiza as 5 Polaroids penduradas na árvore */
-        function renderOrnaments() {
-            const container = document.getElementById('ornaments-container');
-            container.innerHTML = '';
+  <div id="voucherModal" class="modal-overlay" onclick="closeOnOverlay(event, 'voucherModal')">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeModal('voucherModal')">&times;</button>
+      <div class="voucher-box">
+        <h2>Vale-Jantar Romântico</h2>
+        <p>Você ganhou um jantar especial por minha conta, sem pressa, cheio de carinho e com tudo o que você mais gosta.</p>
+        <button class="btn btn-voucher" id="redeemBtn" onclick="redeemVoucher()">Resgatar Vale-Jantar</button>
+        <div id="voucherStatus">Combinado! É só escolher o dia e o lugar.</div>
+      </div>
+    </div>
+  </div>
 
-            PHOTOS.forEach((photo) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'polaroid-ornament';
-                btn.style.top = photo.pos.top;
-                btn.style.left = photo.pos.left;
-                btn.style.setProperty('--rot', photo.pos.rot);
-                btn.title = photo.caption;
-                btn.setAttribute('aria-label', `Abrir foto: ${photo.caption}`);
+  <div id="photoModal" class="modal-overlay" onclick="closeOnOverlay(event, 'photoModal')">
+    <div class="modal-card photo-modal-card">
+      <button class="close-btn" onclick="closeModal('photoModal')">&times;</button>
+      <img id="modalImg" src="" alt="" />
+      <p id="modalCaption"></p>
+    </div>
+  </div>
 
-                const img = document.createElement('img');
-                img.alt = photo.caption;
-                attachSmartFallback(img, photo.baseName, photo.emoji, photo.caption);
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function closeOnOverlay(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
 
-                btn.appendChild(img);
-                btn.addEventListener('click', () => openPolaroid(photo));
-                container.appendChild(btn);
-            });
-        }
+    function openPhoto(card) {
+      const img = card.querySelector('img');
+      const caption = card.querySelector('span').innerText;
+      document.getElementById('modalImg').src = img.src;
+      document.getElementById('modalCaption').innerText = caption;
+      openModal('photoModal');
+    }
 
-        /* =========================================================
-           3. MODAL POLAROID (FOTOS)
-        ========================================================= */
-        const polaroidModal = document.getElementById('polaroid-modal');
-        const polaroidCard = document.getElementById('polaroid-card');
+    function redeemVoucher() {
+      document.getElementById('voucherStatus').style.display = 'block';
+      document.getElementById('redeemBtn').innerText = 'Vale resgatado!';
+      const icons = ['✨', '💛', '❤️', '🎉', '🍷'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.innerText = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (2.2 + Math.random() * 2) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4500);
+      }
+    }
 
-        function openPolaroid(photo) {
-            const modalImg = document.getElementById('polaroid-img');
-            attachSmartFallback(modalImg, photo.baseName, photo.emoji, photo.caption);
-            document.getElementById('polaroid-caption').textContent = photo.caption;
-
-            polaroidModal.classList.remove('hidden');
-            polaroidModal.classList.add('flex');
-            requestAnimationFrame(() => {
-                polaroidCard.classList.remove('scale-95', 'opacity-0');
-                polaroidCard.classList.add('scale-100', 'opacity-100');
-            });
-        }
-
-        function closePolaroid() {
-            polaroidCard.classList.remove('scale-100', 'opacity-100');
-            polaroidCard.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => {
-                polaroidModal.classList.add('hidden');
-                polaroidModal.classList.remove('flex');
-            }, 250);
-        }
-
-        document.getElementById('btn-close-polaroid').addEventListener('click', closePolaroid);
-        polaroidModal.addEventListener('click', (e) => {
-            if (e.target === polaroidModal) closePolaroid();
-        });
-
-        /* =========================================================
-           4. ENVELOPE E MODAL DA CARTA DE NATAL
-        ========================================================= */
-        const envelopeTrigger = document.getElementById('envelope-trigger');
-        const letterModal = document.getElementById('letter-modal');
-        const letterCard = document.getElementById('letter-card');
-
-        envelopeTrigger.addEventListener('click', () => {
-            envelopeTrigger.classList.add('envelope-open');
-            setTimeout(() => {
-                letterModal.classList.remove('hidden');
-                letterModal.classList.add('flex');
-                requestAnimationFrame(() => {
-                    letterCard.classList.remove('scale-90', 'opacity-0');
-                    letterCard.classList.add('scale-100', 'opacity-100');
-                });
-            }, 350);
-        });
-
-        function closeLetter() {
-            letterCard.classList.remove('scale-100', 'opacity-100');
-            letterCard.classList.add('scale-90', 'opacity-0');
-            setTimeout(() => {
-                letterModal.classList.add('hidden');
-                letterModal.classList.remove('flex');
-                envelopeTrigger.classList.remove('envelope-open');
-            }, 300);
-        }
-
-        document.getElementById('btn-close-letter').addEventListener('click', closeLetter);
-        letterModal.addEventListener('click', (e) => {
-            if (e.target === letterModal) closeLetter();
-        });
-
-        /* =========================================================
-           5. MODAL VALE-JANTAR & CONFETES DOURADOS / CORAÇÕES
-        ========================================================= */
-        const voucherTrigger = document.getElementById('voucher-trigger');
-        const voucherModal = document.getElementById('voucher-modal');
-        const voucherCard = document.getElementById('voucher-card');
-        const btnRedeem = document.getElementById('btn-redeem-voucher');
-        const voucherConfirm = document.getElementById('voucher-confirmation');
-
-        voucherTrigger.addEventListener('click', () => {
-            voucherModal.classList.remove('hidden');
-            voucherModal.classList.add('flex');
-            requestAnimationFrame(() => {
-                voucherCard.classList.remove('scale-90', 'opacity-0');
-                voucherCard.classList.add('scale-100', 'opacity-100');
-            });
-        });
-
-        function closeVoucher() {
-            voucherCard.classList.remove('scale-100', 'opacity-100');
-            voucherCard.classList.add('scale-90', 'opacity-0');
-            setTimeout(() => {
-                voucherModal.classList.add('hidden');
-                voucherModal.classList.remove('flex');
-            }, 300);
-        }
-
-        document.getElementById('btn-close-voucher').addEventListener('click', closeVoucher);
-        voucherModal.addEventListener('click', (e) => {
-            if (e.target === voucherModal) closeVoucher();
-        });
-
-        btnRedeem.addEventListener('click', () => {
-            btnRedeem.classList.add('hidden');
-            voucherConfirm.classList.remove('hidden');
-            launchConfettiHearts();
-        });
-
-        /* Chuva de Confetes Dourados e Corações */
-        const confettiCanvas = document.getElementById('confetti-canvas');
-        const cCtx = confettiCanvas.getContext('2d');
-        let confettiParticles = [];
-        let confettiAnimating = false;
-
-        function resizeConfettiCanvas() {
-            confettiCanvas.width = window.innerWidth;
-            confettiCanvas.height = window.innerHeight;
-        }
-
-        function launchConfettiHearts() {
-            resizeConfettiCanvas();
-            const colors = ['#f5d061', '#ffe88a', '#c9a032', '#e11d48', '#fb7185', '#ffffff'];
-            for (let i = 0; i < 95; i++) {
-                confettiParticles.push({
-                    x: Math.random() * confettiCanvas.width,
-                    y: -20 - Math.random() * 140,
-                    size: Math.random() * 10 + 8,
-                    speedY: Math.random() * 3.5 + 2.2,
-                    speedX: (Math.random() - 0.5) * 2.5,
-                    rotation: Math.random() * 360,
-                    rotSpeed: (Math.random() - 0.5) * 6,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    type: Math.random() > 0.45 ? 'heart' : 'rect'
-                });
-            }
-            if (!confettiAnimating) {
-                confettiAnimating = true;
-                animateConfetti();
-            }
-        }
-
-        function drawHeart(ctx, x, y, size, color) {
-            ctx.save();
-            ctx.fillStyle = color;
-            ctx.beginPath();
-            const topCurveHeight = size * 0.3;
-            ctx.moveTo(x, y + topCurveHeight);
-            ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
-            ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.15, x, y + size);
-            ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.15, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
-            ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
-            ctx.closePath();
-            ctx.fill();
-            ctx.restore();
-        }
-
-        function animateConfetti() {
-            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-            confettiParticles.forEach(p => {
-                p.y += p.speedY;
-                p.x += p.speedX;
-                p.rotation += p.rotSpeed;
-
-                cCtx.save();
-                cCtx.translate(p.x, p.y);
-                cCtx.rotate((p.rotation * Math.PI) / 180);
-                if (p.type === 'heart') {
-                    drawHeart(cCtx, 0, -p.size / 2, p.size, p.color);
-                } else {
-                    cCtx.fillStyle = p.color;
-                    cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-                }
-                cCtx.restore();
-            });
-
-            confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 40);
-
-            if (confettiParticles.length > 0) {
-                requestAnimationFrame(animateConfetti);
-            } else {
-                confettiAnimating = false;
-                cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-            }
-        }
-
-        /* =========================================================
-           6. EFEITO DE NEVE SUAVE (CANVAS)
-        ========================================================= */
-        const snowCanvas = document.getElementById('snow-canvas');
-        const sCtx = snowCanvas.getContext('2d');
-        let snowflakes = [];
-
-        function resizeSnowCanvas() {
-            snowCanvas.width = window.innerWidth;
-            snowCanvas.height = window.innerHeight;
-        }
-
-        function initSnow() {
-            resizeSnowCanvas();
-            const count = Math.min(85, Math.floor(window.innerWidth / 14));
-            snowflakes = [];
-            for (let i = 0; i < count; i++) {
-                snowflakes.push({
-                    x: Math.random() * snowCanvas.width,
-                    y: Math.random() * snowCanvas.height,
-                    radius: Math.random() * 2.4 + 0.8,
-                    speed: Math.random() * 0.85 + 0.3,
-                    wind: Math.random() * 0.5 - 0.25,
-                    opacity: Math.random() * 0.65 + 0.2
-                });
-            }
-        }
-
-        function drawSnow() {
-            sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-            snowflakes.forEach(flake => {
-                sCtx.beginPath();
-                sCtx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-                sCtx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
-                sCtx.fill();
-
-                flake.y += flake.speed;
-                flake.x += flake.wind + Math.sin(flake.y * 0.01) * 0.2;
-
-                if (flake.y > snowCanvas.height) {
-                    flake.y = -5;
-                    flake.x = Math.random() * snowCanvas.width;
-                }
-                if (flake.x > snowCanvas.width) flake.x = 0;
-                if (flake.x < 0) flake.x = snowCanvas.width;
-            });
-            requestAnimationFrame(drawSnow);
-        }
-
-        window.addEventListener('resize', () => {
-            resizeSnowCanvas();
-            resizeConfettiCanvas();
-        });
-
-        window.onload = function() {
-            renderOrnaments();
-            initSnow();
-            drawSnow();
-        };
-    </script>
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    for (let i = 0; i < 70; i++) {
+      flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.5 + 1,
+        s: Math.random() * 0.9 + 0.4
+      });
+    }
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.beginPath();
+      flakes.forEach(f => {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      });
+      ctx.fill();
+      flakes.forEach(f => {
+        f.y += f.s;
+        f.x += Math.sin(f.y * 0.01) * 0.4;
+        if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+      });
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
 </body>
 </html>
