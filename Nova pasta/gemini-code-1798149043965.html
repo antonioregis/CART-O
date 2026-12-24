@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Natal, Meu Amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #183a2c 0%, #0b1c15 55%, #050d0a 100%);
+      color: #fdf6e3;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 60px;
+      position: relative;
+    }
+
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      z-index: 2;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #f6d57a;
+      text-shadow: 0 0 20px rgba(246, 213, 122, 0.35);
+    }
+    header p {
+      font-size: 0.95rem;
+      color: #dce7e1;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+
+    /* Árvore + Polaroids */
+    .tree-scene {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 540px;
+      margin: 10px auto 34px;
+      z-index: 2;
+    }
+    .tree-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6));
+    }
+
+    .light-bulb {
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+    .light-bulb:nth-child(even) { animation-delay: 0.6s; }
+    .light-bulb:nth-child(3n) { animation-delay: 1.2s; }
+    @keyframes twinkle {
+      from { opacity: 0.45; }
+      to { opacity: 1; filter:
